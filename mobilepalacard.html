@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Placard Print</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 10px;
+}
+
+/* FORM */
+.form-container {
+    margin-bottom: 15px;
+}
+
+input {
+    padding: 12px;
+    margin: 5px 0;
+    width: 100%;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px;
+    margin: 5px 0;
+    font-size: 16px;
+    width: 100%;
+}
+
+/* WRAPPER FOR MOBILE SCROLL */
+.placard-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* EXACT A4 SIZE */
+.placard {
+    width: 297mm;
+    height: 210mm;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid black;
+    box-sizing: border-box;
+}
+
+/* ROW STYLE */
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid black;
+    text-align: center;
+    font-weight: bold;
+    padding: 10px;
+}
+
+/* SIZE CONTROL */
+.arrived { height: 15%; font-size: 50px; }
+.item    { height: 25%; font-size: 70px; }
+.expiry  { height: 30%; font-size: 70px; }
+.qty     { height: 30%; font-size: 120px; }
+
+/* PRINT SETTINGS */
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    .placard, .placard * {
+        visibility: visible;
+    }
+
+    .placard {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 297mm;
+        height: 210mm;
+    }
+
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="form-container">
+    <h2>Placard Generator</h2>
+
+    <input type="text" id="arrivedInput" placeholder="Arrived Date (18-01-26)">
+    <input type="text" id="itemInput" placeholder="Item Name">
+    <input type="text" id="expiryInput" placeholder="Expiry Date">
+    <input type="number" id="qtyInput" placeholder="Quantity">
+
+    <button onclick="generate()">Generate</button>
+    <button onclick="window.print()">Print</button>
+</div>
+
+<div class="placard-wrapper">
+    <div class="placard">
+        <div class="row arrived" id="arrivedText">Arrived on : --</div>
+        <div class="row item" id="itemText">--</div>
+        <div class="row expiry" id="expiryText">Expiry : --</div>
+        <div class="row qty" id="qtyText">QTY : --</div>
+    </div>
+</div>
+
+<script>
+function generate() {
+    document.getElementById("arrivedText").innerText =
+        "Arrived on : " + document.getElementById("arrivedInput").value;
+
+    document.getElementById("itemText").innerText =
+        document.getElementById("itemInput").value;
+
+    document.getElementById("expiryText").innerText =
+        "Expiry : " + document.getElementById("expiryInput").value;
+
+    document.getElementById("qtyText").innerText =
+        "QTY : " + document.getElementById("qtyInput").value;
+}
+</script>
+
+</body>
+</html>
